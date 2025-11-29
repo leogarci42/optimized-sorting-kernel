@@ -1,23 +1,29 @@
 CC      = cc
 NAME    = optimized-sorting-kernel
-CFLAGS  = -Wall -Wextra -Werror -I./include -O2 -march=native -ffast-math -funroll-loops
+CFLAGS      = -Wall -Wextra -Werror -I./include -O2 -march=native -ffast-math -funroll-loops
 DEBUG_FLAGS = -Wall -Wextra -g -O0 -I./include
-LDFLAGS = -lm
+LDFLAGS     = -lm
 OBJ_DIR = obj
-SRC =  ./src/baseline_sort.c \
-       ./src/branchless_sort.c \
-       ./src/simd_sort.c \
-       ./src/parallel_sort.c \
-       ./src/utils.c
 
+# Sources
+SRC =  ./src/bubble_sort.c \
+		./src/quick_sort.c \
+    	./src/branchless_sort.c \
+    	./src/simd_sort.c \
+    	./src/parallel_sort.c \
+    	./src/utils.c
 ASM_SRC = ./src/kernels/avx2_kernel.s \
-          ./src/kernels/avx512_kernel.s
-
-OBJ = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o) $(ASM_SRC:.s=.o))
-
-DIRS = $(sort $(dir $(OBJ)))
+        	./src/kernels/avx512_kernel.s
+BENCH_SRC = benchmarks/benchmark.c
+BENCH_NAME = benchmark
+OBJ        = $(addprefix $(OBJ_DIR)/, $(SRC:.c=.o) $(ASM_SRC:.s=.o))
+BENCH_OBJ  = $(addprefix $(OBJ_DIR)/, $(BENCH_SRC:.c=.o))
+DIRS = $(sort $(dir $(OBJ)) $(dir $(BENCH_OBJ)))
 
 all: $(NAME)
+
+$(DIRS):
+	@mkdir -p $@
 
 $(NAME): $(OBJ)
 	@echo "$(BLUE)Linking $(NAME)...$(RESET)"
@@ -32,24 +38,26 @@ $(OBJ_DIR)/%.o: %.s | $(DIRS)
 	@echo "$(YELLOW)Assembling $<...$(RESET)"
 	@$(CC) -c $< -o $@
 
+benchmark: $(OBJ) $(BENCH_OBJ)
+	@echo "$(BLUE)Building benchmark...$(RESET)"
+	@$(CC) $(CFLAGS) $(OBJ) $(BENCH_OBJ) -o $(BENCH_NAME)
+	@echo "$(GREEN)Benchmark compiled: ./benchmark$(RESET)"
+
 debug: CFLAGS=$(DEBUG_FLAGS)
 debug: fclean all
 	@echo "$(BLUE)Debug build complete ($(NAME))$(RESET)"
-
-$(DIRS):
-	@mkdir -p $@
 
 clean:
 	@echo "$(RED)Cleaning object files...$(RESET)"
 	@rm -rf $(OBJ_DIR)
 
 fclean: clean
-	@echo "$(RED)Cleaning executable...$(RESET)"
-	@rm -f $(NAME)
+	@echo "$(RED)Cleaning binaries...$(RESET)"
+	@rm -f $(NAME) $(BENCH_NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re debug $(DIRS)
+.PHONY: all clean fclean re debug benchmark
 
 RESET  = \033[0m
 RED    = \033[31m
