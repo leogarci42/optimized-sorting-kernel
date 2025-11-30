@@ -4,11 +4,9 @@ CFLAGS      = -Wall -Wextra -Werror -I./include -O2 -march=native -ffast-math -f
 DEBUG_FLAGS = -Wall -Wextra -g -O0 -I./include
 LDFLAGS     = -lm
 OBJ_DIR = obj
-
-# Sources
 SRC =  ./src/bubble_sort.c \
-		./src/quick_sort.c \
-    	./src/branchless_sort.c \
+		./src/quicksort.c \
+    	./src/branchless_quicksort.c \
     	./src/simd_sort.c \
     	./src/parallel_sort.c \
     	./src/utils.c

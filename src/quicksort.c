@@ -83,7 +83,7 @@ static void	quick_sort_recursive(int *arr, int low, int high)
 	}
 }
 
-void	quick_sort(int *arr, size_t n)
+void	baseline_quicksort(int *arr, size_t n)
 {
 	if (n > 1)
 		quick_sort_recursive(arr, 0, (int)n - 1);

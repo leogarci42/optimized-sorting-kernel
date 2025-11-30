@@ -25,7 +25,7 @@ void	set_arrays(int *arr1, int *arr2, int *arr3, size_t n) // variadic params
 
 int main(void)
 {
-	size_t	n = 100000; 
+	size_t	n = 10000; 
 	int		*arr1 = malloc(sizeof(int) * n);
 	int		*arr2 = malloc(sizeof(int) * n);
 	int		*arr3 = malloc(sizeof(int) *n);
@@ -37,11 +37,11 @@ int main(void)
 		return (perror("malloc"), 1);
 	set_arrays(arr1, arr2, arr3, n);
 	t_bubble = measure_sort(bubble_sort, arr1, n);
-	t_quick  = measure_sort(quick_sort, arr2, n);
-	t_x = measure_sort(bubble_sort_bis, arr3, n);
-	printf("Bubble sort: %.6f s\n", t_bubble);
-	printf("Quick sort: %.6f s\n", t_quick);
-	printf("X: %.6f s\n", t_x);
+	t_quick  = measure_sort(baseline_quicksort, arr2, n);
+	t_x = measure_sort(branchless_quicksort, arr3, n);
+	printf("1.\t\tBubble sort: %.6f s\n\n", t_bubble);
+	printf("2.\t\t  Quicksort: %.6f s\n\n", t_quick);
+	printf("3.    Brancheless Quicksort: %.6f s\n\n", t_x);
 	free(arr1);
 	free(arr2);
 	free(arr3);
