@@ -2,7 +2,8 @@
 
 static inline void swap_int(int *a, int *b)
 {
-    if (a == b) return;
+    if (a == b)
+		return ;
     int tmp = *a;
     *a = *b;
     *b = tmp;

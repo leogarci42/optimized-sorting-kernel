@@ -7,7 +7,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define INSERTION_THRESHOLD 32
+#define INSERTION_THRESHOLD 10000
 
 /*			baseline sort			*/
 void	bubble_sort(int *arr, size_t n);
