@@ -13,7 +13,7 @@ This project implements and compares optimized sorting algorithms against tradit
 2. ### Optimized Quicksort
    - **Description**: An enhanced version of Quicksort that minimizes branch mispredictions and implements strategies like median-of-three pivoting.
    - **Complexity**: Average-case O(n log n), worst-case O(n²) with poorly chosen pivots.
-   - **Further Details**: Refer to the [Optimized Quicksort](#optimized-quicksort).
+   - **Further Details**: Refer to the [Optimized Quicksort](#more-detailed-on-optimized-quicksort).
 
 3. ### Branchless Quicksort
    - **Description**: A variation of Quicksort that eliminates conditional branching using masking techniques to improve performance.
@@ -44,7 +44,7 @@ Lorem ipsum
   - Early exit optimization: Stop the algorithm if no swaps occur in a complete pass.
   - Insertion method for small datasets.
 
-### Optimized Quicksort
+### More detailed on Optimized Quicksort
 - **Algorithm Explanation**: This version of Quicksort improves upon the traditional method by selecting a pivot more intelligently, minimizing the chance of poor partitions. It can use the median-of-three technique to choose a better pivot.
 - **Optimization Considerations**:
   - Use of fewer comparisons.
