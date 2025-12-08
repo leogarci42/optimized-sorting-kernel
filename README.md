@@ -8,7 +8,7 @@
    - **Further Details**: Refer to the [Bubble Sort](#further-details-on-bubble-sort).
 
 2. ### Optimized Quicksort
-   - **Description**: An enhanced version of Quicksort that minimizes branch mispredictions and implements strategies like median-of-three pivoting.
+   - **Description**: An enhanced version of Quicksort that minimizes branch mispredictions and implements median-of-three pivoting.
    - **Complexity**: Average-case O(n log n), worst-case O(n²) with poorly chosen pivots.
    - **Further Details**: Refer to the [Optimized Quicksort](#further-details-on-optimized-quicksort).
 
@@ -42,7 +42,7 @@ Lorem ipsum
   - Insertion method for small datasets.
 
 ### Further details on Optimized Quicksort
-- **Algorithm Explanation**: This version of Quicksort improves upon the traditional method by selecting a pivot more intelligently, minimizing the chance of poor partitions. It can use the median-of-three technique to choose a better pivot.
+- **Algorithm Explanation**: This version of Quicksort improves upon the traditional method by selecting a pivot more intelligently, minimizing the chance of poor partitions. It use the median-of-three technique to choose a better pivot.
 - **Optimization Considerations**:
   - Use of fewer comparisons.
   - Switching to insertion sort for small partition sizes to minimize overhead.
