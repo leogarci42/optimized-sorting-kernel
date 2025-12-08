@@ -8,7 +8,7 @@ This project implements and compares optimized sorting algorithms against tradit
 1. ### Bubble Sort
    - **Description**: A straightforward comparison-based algorithm that repeatedly steps through the list, swapping adjacent elements if they are in the wrong order.
    - **Complexity**: Average-case O(n²), worst-case O(n²), best-case O(n) (when the list is already sorted).
-   - **Further Details**: Refer to the [Bubble Sort](#bubble-sort).
+   - **Further Details**: Refer to the [Bubble Sort](#more-detailed-on-bubble-sort).
 
 2. ### Optimized Quicksort
    - **Description**: An enhanced version of Quicksort that minimizes branch mispredictions and implements strategies like median-of-three pivoting.
@@ -18,7 +18,7 @@ This project implements and compares optimized sorting algorithms against tradit
 3. ### Branchless Quicksort
    - **Description**: A variation of Quicksort that eliminates conditional branching using masking techniques to improve performance.
    - **Complexity**: Average-case O(n log n), with improvements in execution speed due to reduced branch mispredictions.
-   - **Further Details**: Refer to the [Branchless Quicksort](#branchless-quicksort).
+   - **Further Details**: Refer to the [Branchless Quicksort](#more-detailed-on-branchless-quicksort).
 
 ## Performance Metrics
 Performance will be evaluated based on:
@@ -38,7 +38,7 @@ Lorem ipsum
 
 ## Further Details
 
-### Bubble Sort
+### More detailed on Bubble Sort
 - **Algorithm Explanation**: Bubble Sort works by repeatedly looping through the list, comparing each pair of adjacent items and swapping them if they are in the wrong order. This process continues until the algorithm makes a complete pass without any swaps, indicating that the list is sorted.
 - **Optimization Considerations**:
   - Early exit optimization: Stop the algorithm if no swaps occur in a complete pass.
@@ -50,7 +50,7 @@ Lorem ipsum
   - Use of fewer comparisons.
   - Switching to insertion sort for small partition sizes to minimize overhead.
 
-### Branchless Quicksort
+### More detailed on Branchless Quicksort
 - **Algorithm Explanation**: In this variant, the algorithm avoids branches (if statements) during key operations, which can lead to performance improvements on modern processors due to better pipeline utilization.
 - **Optimization Considerations**:
   - Utilizing bitwise operations for comparisons.
