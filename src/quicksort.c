@@ -42,10 +42,10 @@ static int	partition(int *arr, int low, int high)
 {
 	int	mid = (low + high) / 2;
 	int	m = median3(arr, low, mid, high);
-	int	pivot = arr[high];
 	int	i = low - 1;
 
 	swap(&arr[m], &arr[high]);
+	int	pivot = arr[high];
 	for (int j = low; j < high; j++)
 	{
 		if (arr[j] < pivot)

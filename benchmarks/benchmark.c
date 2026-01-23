@@ -25,7 +25,7 @@ static double measure_sort(void (*sort_func)(int*, size_t), int *arr, size_t n)
     return elapsed;
 }
 
-void	set_arrays(int *arr1, int *arr2, int *arr3, size_t n) // variadic params
+void	set_arrays(int *arr1, int *arr2, int *arr3, size_t n)
 {
 	int	val = 0;
 	for (size_t i = 0; i < n; i++)
