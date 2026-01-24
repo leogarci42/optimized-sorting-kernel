@@ -2,7 +2,7 @@
 
 void	bubble_sort_bis(int *arr, size_t n)
 {
-	int	tmp = 0;
+	int tmp = 0;
 	size_t i = 0;
 
 	while (i < n)

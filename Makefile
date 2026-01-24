@@ -70,6 +70,8 @@ test_performance: $(LIB_OBJ) $(TEST_PERF_OBJ)
 	@echo "$(BLUE)Building performance tests...$(RESET)"
 	@$(CC) $(CFLAGS) $(LIB_OBJ) $(TEST_PERF_OBJ) $(LDFLAGS) -o $(TEST_PERF_NAME)
 	@echo "$(GREEN)Performance tests compiled: ./$(TEST_PERF_NAME)$(RESET)"
+	@echo "$(BLUE)Running performance tests...$(RESET)"
+	@./$(TEST_PERF_NAME)
 
 datasets: $(LIB_OBJ) $(DATASET_OBJ)
 	@echo "$(BLUE)Building dataset generator...$(RESET)"

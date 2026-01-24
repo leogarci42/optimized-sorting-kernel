@@ -1,17 +1,21 @@
 #include "sort.h"
 
-static inline	void swap(int *a, int *b)
+static inline void	swap(int *a, int *b)
 {
-	int	tmp = *a;
+	int	tmp;
+
+	tmp = *a;
 	*a = *b;
 	*b = tmp;
 }
 
 static void	insertion_sort(int *arr, size_t n)
 {
-	int		key = 0;
-	size_t	j = 0;
+	int		key;
+	size_t	j;
 
+	key = 0;
+	j = 0;
 	for (size_t i = 1; i < n; i++)
 	{
 		key = arr[i];
@@ -27,25 +31,32 @@ static void	insertion_sort(int *arr, size_t n)
 
 static inline int	median3(int *arr, int a, int b, int c)
 {
-	int	x = arr[a];
-	int	y = arr[b];
-	int	z = arr[c];
+	int	x;
+	int	y;
+	int	z;
 
+	x = arr[a];
+	y = arr[b];
+	z = arr[c];
 	if ((x < y && y < z) || (z < y && y < x))
-		return b;
+		return (b);
 	if ((y < x && x < z) || (z < x && x < y))
-		return a;
-	return c;
+		return (a);
+	return (c);
 }
 
 static int	partition(int *arr, int low, int high)
 {
-	int	mid = (low + high) / 2;
-	int	m = median3(arr, low, mid, high);
-	int	i = low - 1;
+	int	mid;
+	int	m;
+	int	i;
+	int	pivot;
 
+	mid = (low + high) / 2;
+	m = median3(arr, low, mid, high);
+	i = low - 1;
 	swap(&arr[m], &arr[high]);
-	int	pivot = arr[high];
+	pivot = arr[high];
 	for (int j = low; j < high; j++)
 	{
 		if (arr[j] < pivot)
@@ -55,13 +66,14 @@ static int	partition(int *arr, int low, int high)
 		}
 	}
 	swap(&arr[i + 1], &arr[high]);
-	return i + 1;
+	return (i + 1);
 }
 
 static void	quick_sort_recursive(int *arr, int low, int high)
 {
-	int p = 0;
+	int	p;
 
+	p = 0;
 	while (low < high)
 	{
 		if (high - low < INSERTION_THRESHOLD)
